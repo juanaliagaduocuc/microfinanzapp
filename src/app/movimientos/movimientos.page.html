@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      @if ( !nombreUsuario ){
+        <ion-back-button></ion-back-button>
+      }@else{
+        <ion-back-button
+        (click)="volver()"></ion-back-button>
+      }
+    </ion-buttons>
+    <ion-title>Movimientos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  @for ( ingreso of ingresos; track ingreso.id ){
+
+    <mat-list role="list">
+      <mat-list-item
+        class="width"
+        role="listitem">
+        <ion-text color="primary"> {{ ingreso.monto }} || {{ ingreso.desc }} || {{ ingreso.fecha | date: 'dd/MM/yyyy' }} </ion-text>
+      </mat-list-item>
+    </mat-list>
+  }@empty{
+    <mat-list role="list">
+      <mat-list-item 
+        class="width"
+        role="listitem">
+        <ion-text color="primary">No hay ingresos</ion-text>
+      </mat-list-item>
+    </mat-list>
+  }
+  
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button
+      class="ion-margin-end ion-margin-bottom"
+      (click)="add()"> 
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>
+<ion-footer>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        Agrega Monto y Descripcion
+      </ion-card-title>
+    </ion-card-header>
+    <ion-input
+      type="number"
+      [(ngModel)]="monto"
+      label="Monto"
+      labelPlacement="stacked"
+      color="primary">
+    </ion-input>
+    <ion-input
+      [(ngModel)]="desc"
+      label="Descripcion"
+      labelPlacement="stacked"
+      color="primary">
+    </ion-input>
+  </ion-card>
+  
+</ion-footer>

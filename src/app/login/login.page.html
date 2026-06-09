@@ -1,0 +1,50 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button
+        defaultHref="/home">
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>Login</ion-title>
+    <ion-button 
+      id="reglasUsuario"
+      slot="end"
+      class="ion-padding-end"
+      shape="round"
+      fill="clear">
+      <ion-icon 
+        slot="icon-only" 
+        name="help-circle-outline">
+      </ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        Iniciar Sesion
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <app-user-form></app-user-form>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+<ion-alert
+  class="alert"
+  trigger="reglasUsuario"
+  header="Requisitos Usuario"
+  message=
+    "Usuario<br><br>
+    Alfanumerico 4-16 caracteres <br><br>
+    Contraseña<br><br>
+    Alfanumerico 8-16 caracteres<br>
+    <ul>
+      <li>Minimo una Mayuscula</li>
+      <li>Minimo una Minuscula</li>
+      <li>Minimo un Digito</li>
+    </ul>">
+</ion-alert>

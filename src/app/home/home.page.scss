@@ -1,27 +1,52 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.btn{
+    display: flex;
+    align-items: end;
+    justify-content: end;
 }
-
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.anim{
+    animation: myAnim 1s ease 0s 1 normal forwards;
+    animation-iteration-count: 1;
 }
+@keyframes myAnim {
+	0% {
+		animation-timing-function: ease-in;
+		opacity: 0;
+		transform: translateX(-250px);
+	}
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+	38% {
+		animation-timing-function: ease-out;
+		opacity: 1;
+		transform: translateX(0);
+	}
 
-  color: #8c8c8c;
+	55% {
+		animation-timing-function: ease-in;
+		transform: translateX(-68px);
+	}
 
-  margin: 0;
-}
+	72% {
+		animation-timing-function: ease-out;
+		transform: translateX(0);
+	}
 
-#container a {
-  text-decoration: none;
+	81% {
+		animation-timing-function: ease-in;
+		transform: translateX(-28px);
+	}
+
+	90% {
+		animation-timing-function: ease-out;
+		transform: translateX(0);
+	}
+
+	95% {
+		animation-timing-function: ease-in;
+		transform: translateX(-8px);
+	}
+
+	100% {
+		animation-timing-function: ease-out;
+		transform: translateX(0);
+	}
 }

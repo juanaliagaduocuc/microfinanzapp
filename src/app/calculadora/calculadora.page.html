@@ -1,0 +1,119 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button>
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>Calculadora Precio/Cantidad</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <mat-card #card class="card">
+    <mat-card-header>
+      <mat-card-title>
+        <ion-text color="primary">Producto A</ion-text>
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form>
+        <mat-form-field class="full-width ion-padding-top">
+          <mat-label>Cantidad (gr/ml)</mat-label>
+          <input 
+            matInput 
+            name="cA" 
+            placeholder="710/1200" 
+            [(ngModel)]="ctdaA"
+            (input)="valorA()"
+            onclick="this.value=''">
+        </mat-form-field>
+        <mat-form-field class="full-width">
+          <mat-label>Precio ($)</mat-label>
+          <input 
+            matInput 
+            name="pA" 
+            placeholder="1000/1700" 
+            [(ngModel)]="precioA"
+            (input)="valorA()"
+            onclick="this.value=''">
+        </mat-form-field>
+        <mat-form-field class="full-width">
+          <mat-label>
+              @if ( !precioCtdaA ){
+                Precio por Cantidad
+              }@else{
+                {{ precioCtdaA | number: '1.0-2' }} $/ctda
+              }
+          </mat-label>
+          <input 
+            matInput
+            name="vA"
+            >
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+  </mat-card>
+  <mat-card #card class="card">
+    <mat-card-header>
+      <mat-card-title>
+        <ion-text color="primary">Producto B</ion-text>
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form>
+        <mat-form-field class="full-width ion-padding-top">
+          <mat-label>Cantidad (gr/ml)</mat-label>
+          <input 
+            matInput 
+            name="cA" 
+            placeholder="710/1200" 
+            [(ngModel)]="ctdaB"
+            (input)="valorB()"
+            onclick="this.value=''">
+        </mat-form-field>
+        <mat-form-field class="full-width">
+          <mat-label>Precio ($)</mat-label>
+          <input 
+            matInput 
+            name="pA" 
+            placeholder="1000/1700" 
+            [(ngModel)]="precioB"
+            (input)="valorB()"  
+            onclick="this.value=''">
+        </mat-form-field>
+        <mat-form-field class="full-width">
+          <mat-label>
+              @if ( !precioCtdaB ){
+                Precio por Cantidad
+              }@else{
+                {{ precioCtdaB | number: '1.0-2' }} $/ctda
+              }
+          </mat-label>
+          <input 
+            matInput
+            name="vB"
+            >
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+  </mat-card>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        @if ( !precioCtdaA || !precioCtdaB ){
+          {{valor}}
+        }@else{
+          {{valor}}
+        }
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button 
+        class="btn"
+        (click)="comparar()">
+        Comparar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

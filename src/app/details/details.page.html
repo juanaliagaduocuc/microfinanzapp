@@ -1,0 +1,86 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button
+        [disabled]="!correoU"
+        (click)="home()">
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalles de Usuario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-item>
+    <ion-label>Usuario: {{nombreUsuario}}</ion-label>
+  </ion-item>
+  @if ( !correoU && !nombreU && !apellidoU ) {
+    <div 
+      class="ion-margin-vertical ion-padding-vertical">
+      <ion-item>
+        <ion-label>Por favor, completa los siguientes datos</ion-label>
+      </ion-item>
+    </div>
+    <form [formGroup]="detailsForm">
+      <ion-item #item>
+        <ion-input
+          id="nombre"
+          name="nombre"
+          label="Nombre"
+          labelPlacement="stacked"
+          [(ngModel)]="nom"
+          formControlName="nombre"></ion-input>
+      </ion-item>
+      <ion-item #item>
+        <ion-input
+          id="apellido"
+          name="apellido"
+          label="Apellido"
+          labelPlacement="stacked"
+          [(ngModel)]="ape"
+          formControlName="apellido"></ion-input>
+      </ion-item>
+      <ion-item #item>
+        <ion-input
+          id="email"
+          name="email"
+          label="Correo"
+          labelPlacement="stacked"
+          [(ngModel)]="cor"
+          formControlName="correo"></ion-input>
+      </ion-item>
+      <div class=
+          "btn
+          ion-padding-vertical">
+        <ion-button
+          class="ion-padding-end"
+          (click)="ingresar()"
+          [disabled]="!detailsForm.valid">
+          Ingresar Datos
+        </ion-button>
+      </div>
+    </form>
+  }@else{
+    <div 
+      class="ion-margin-vertical ion-padding-vertical">
+      <ion-item>
+        <ion-label>Tus Datos</ion-label>
+      </ion-item>
+    </div>
+    <ion-item>
+      <ion-label>Nombre: {{nombreU}} {{apellidoU}}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Correo: {{correoU}}</ion-label>
+    </ion-item>
+    <div class=
+        "btn
+        ion-padding-vertical">
+      <ion-button
+        class="ion-padding-end"
+        (click)="editar()">
+        Editar Datos
+      </ion-button>
+    </div>
+  }
+</ion-content>
